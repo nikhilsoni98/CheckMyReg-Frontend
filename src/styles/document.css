@@ -1,0 +1,375 @@
+/* Document-style public information sheet matching reference proportions */
+.doc-page-wrapper {
+  min-height: 100vh;
+  background-color: #f4f2f1;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .doc-page-wrapper {
+    padding: 20px 16px 36px;
+  }
+}
+
+.doc-sheet {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    'Liberation Sans', Arial, sans-serif;
+  border: 1px solid #e5dfdc;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 639px) {
+  .doc-sheet {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    box-shadow: none;
+  }
+}
+
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  background-color: #ffffff;
+}
+
+.doc-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.doc-brand-mark {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.doc-brand-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #5c3322;
+  text-transform: uppercase;
+}
+
+.doc-brand-sub {
+  font-size: 8.5px;
+  line-height: 1.2;
+  color: #8a5e48;
+  margin-top: 2px;
+}
+
+.doc-portal-title {
+  text-align: right;
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #8f4f32;
+  text-transform: uppercase;
+  font-weight: 600;
+  max-width: 390px;
+}
+
+@media (min-width: 640px) {
+  .doc-header {
+    padding: 18px 22px 14px;
+  }
+  .doc-brand-title {
+    font-size: 13px;
+  }
+  .doc-brand-sub {
+    font-size: 10px;
+  }
+  .doc-portal-title {
+    font-size: 11px;
+  }
+}
+
+/* Main table */
+.doc-table-container {
+  margin: 0 10px;
+  border: 1px solid #d9ccc7;
+}
+
+@media (min-width: 640px) {
+  .doc-table-container {
+    margin: 0 18px;
+  }
+}
+
+.doc-table-banner {
+  background-color: #762415;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 9px 12px;
+  letter-spacing: 0.01em;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-row-white {
+  background-color: #ffffff;
+  color: #262626;
+}
+
+.doc-row-maroon {
+  background-color: #762415;
+  color: #ffffff;
+}
+
+.doc-row-maroon-paired-top {
+  background-color: #762415;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.doc-cell-label {
+  width: 43%;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.35;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+.doc-cell-value {
+  width: 57%;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+.doc-row-white .doc-cell-label {
+  border-right: 1px solid #ebe3e0;
+  color: #2f2f2f;
+  font-weight: 500;
+}
+
+.doc-row-white .doc-cell-value {
+  color: #1f1f1f;
+  font-weight: 500;
+}
+
+.doc-row-maroon .doc-cell-label,
+.doc-row-maroon-paired-top .doc-cell-label {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.doc-row-maroon .doc-cell-value,
+.doc-row-maroon-paired-top .doc-cell-value {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .doc-table-banner {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+  .doc-cell-label {
+    width: 40%;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .doc-cell-value {
+    width: 60%;
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+}
+
+.doc-notification-strip {
+  background-color: #ffffff;
+  border-top: 1px solid #e6ddd9;
+  padding: 10px 14px;
+  text-align: center;
+  font-style: italic;
+  font-size: 11.5px;
+  color: #363636;
+}
+
+@media (min-width: 640px) {
+  .doc-notification-strip {
+    font-size: 12.5px;
+    padding: 11px 16px;
+  }
+}
+
+/* Legal / reference notice maroon box */
+.doc-notice-bar {
+  margin: 4px 10px 0;
+  background-color: #762415;
+  color: #ffffff;
+  padding: 12px 16px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .doc-notice-bar {
+    margin: 4px 18px 0;
+    padding: 13px 20px;
+    font-size: 12px;
+  }
+}
+
+/* Informational branding two-column section */
+.doc-info-split {
+  margin: 14px 14px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 460px) {
+  .doc-info-split {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 640px) {
+  .doc-info-split {
+    margin: 18px 22px 0;
+  }
+}
+
+.doc-info-heading {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #934f33;
+  text-transform: uppercase;
+}
+
+.doc-info-subtext {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #555555;
+}
+
+.doc-info-right {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #555555;
+}
+
+@media (min-width: 460px) {
+  .doc-info-right {
+    text-align: right;
+  }
+}
+
+/* Attention notice */
+.doc-attention-section {
+  margin: 14px 14px 18px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .doc-attention-section {
+    margin: 18px 22px 22px;
+  }
+}
+
+.doc-attention-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2f2f2f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.doc-attention-body {
+  font-size: 11px;
+  line-height: 1.48;
+  color: #444444;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .doc-attention-body {
+    font-size: 12px;
+  }
+}
+
+/* Bottom maroon footer bar */
+.doc-footer-bar {
+  margin: 0 10px 18px;
+  background-color: #762415;
+  color: #ffffff;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+@media (min-width: 560px) {
+  .doc-footer-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  .doc-footer-bar {
+    margin: 0 18px 22px;
+    padding: 14px 18px;
+  }
+}
+
+.doc-footer-col-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.doc-footer-col-desc {
+  font-size: 9px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media print {
+  .doc-page-wrapper {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .doc-sheet {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .doc-table-banner,
+  .doc-row-maroon,
+  .doc-row-maroon-paired-top,
+  .doc-notice-bar,
+  .doc-footer-bar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
