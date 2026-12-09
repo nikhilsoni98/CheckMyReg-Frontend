@@ -18,7 +18,7 @@ import {
 import {
   listRecords,
   generateQrCode,
-  getQrDownloadUrl,
+  downloadQrFile,
   publishRecord,
   unpublishRecord,
   deleteRecord,
@@ -84,6 +84,18 @@ export default function RecordsListPage() {
       await loadRecords();
     } catch (err) {
       setBannerError(err.message || 'Failed to generate QR code.');
+    } finally {
+      setActionLoadingId('');
+    }
+  }
+
+  async function handleDownloadQr(rec) {
+    setActionLoadingId(rec.recordId);
+    setBannerError('');
+    try {
+      await downloadQrFile(rec.recordId, 'png');
+    } catch (err) {
+      setBannerError(err.message || 'Failed to download QR code.');
     } finally {
       setActionLoadingId('');
     }
@@ -309,13 +321,15 @@ export default function RecordsListPage() {
                               >
                                 <QrCode className="h-4 w-4" />
                               </Link>
-                              <a
-                                href={getQrDownloadUrl(rec.recordId, 'png')}
-                                className="rounded p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleDownloadQr(rec)}
+                                className="rounded p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900 disabled:opacity-40"
                                 title="Download QR (PNG)"
                               >
                                 <Download className="h-4 w-4" />
-                              </a>
+                              </button>
                             </>
                           )}
 

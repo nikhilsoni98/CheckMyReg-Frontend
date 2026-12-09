@@ -1,4 +1,4 @@
-import { apiRequest, getDownloadUrl } from './api';
+import { apiDownloadFile, apiRequest, getDownloadUrl } from './api';
 
 export async function getDashboardStats() {
   return apiRequest('/admin/records/stats');
@@ -63,6 +63,14 @@ export async function getQrCodeDetails(id) {
 export function getQrDownloadUrl(id, format = 'png') {
   return getDownloadUrl(
     `/admin/records/${encodeURIComponent(id)}/qr/download?format=${encodeURIComponent(format)}`
+  );
+}
+
+export async function downloadQrFile(id, format = 'png') {
+  const ext = format === 'svg' ? 'svg' : 'png';
+  return apiDownloadFile(
+    `/admin/records/${encodeURIComponent(id)}/qr/download?format=${encodeURIComponent(ext)}`,
+    `${id}-qr.${ext}`
   );
 }
 

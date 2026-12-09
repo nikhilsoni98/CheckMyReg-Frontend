@@ -1,4 +1,14 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+export function resolveApiBase(configured = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '') {
+  const trimmed = String(configured).trim().replace(/\/+$/, '');
+
+  if (!trimmed) {
+    return '/api';
+  }
+
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+}
+
+export const API_BASE = resolveApiBase();
 
 export class ApiError extends Error {
   constructor(message, status, data = null) {
@@ -42,6 +52,39 @@ export async function apiRequest(path, options = {}) {
   }
 
   return data;
+}
+
+export async function apiDownloadFile(path, fallbackFilename) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+  });
+
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new ApiError(
+      data?.message || `Download failed (${response.status})`,
+      response.status,
+      data
+    );
+  }
+
+  const blob = await response.blob();
+  const disposition = response.headers.get('content-disposition') || '';
+  const match = /filename="([^"]+)"/i.exec(disposition);
+  const filename = match?.[1] || fallbackFilename;
+
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
 }
 
 export function getDownloadUrl(path) {

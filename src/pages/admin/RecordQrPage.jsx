@@ -15,7 +15,7 @@ import StatusBadge from '../../components/admin/StatusBadge';
 import {
   getQrCodeDetails,
   generateQrCode,
-  getQrDownloadUrl,
+  downloadQrFile,
   publishRecord,
 } from '../../services/recordsService';
 import { formatAdminDateTime } from '../../utils/formatters';
@@ -74,6 +74,20 @@ export default function RecordQrPage() {
       setError(err.message || 'Failed to publish record.');
     } finally {
       setPublishing(false);
+    }
+  }
+
+  const [downloadingFormat, setDownloadingFormat] = useState('');
+
+  async function handleDownload(format) {
+    setDownloadingFormat(format);
+    setError('');
+    try {
+      await downloadQrFile(record.recordId, format);
+    } catch (err) {
+      setError(err.message || 'Failed to download QR code.');
+    } finally {
+      setDownloadingFormat('');
     }
   }
 
@@ -182,20 +196,28 @@ export default function RecordQrPage() {
                 Generated on {formatAdminDateTime(record.qrCode.generatedAt)}
               </div>
               <div className="mt-4 flex flex-wrap justify-center gap-3">
-                <a
-                  href={getQrDownloadUrl(record.recordId, 'png')}
+                <button
+                  type="button"
+                  disabled={Boolean(downloadingFormat)}
+                  onClick={() => handleDownload('png')}
                   className="btn-primary"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download PNG</span>
-                </a>
-                <a
-                  href={getQrDownloadUrl(record.recordId, 'svg')}
+                  <span>
+                    {downloadingFormat === 'png' ? 'Downloading…' : 'Download PNG'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled={Boolean(downloadingFormat)}
+                  onClick={() => handleDownload('svg')}
                   className="btn-secondary"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download SVG</span>
-                </a>
+                  <span>
+                    {downloadingFormat === 'svg' ? 'Downloading…' : 'Download SVG'}
+                  </span>
+                </button>
               </div>
             </>
           ) : (

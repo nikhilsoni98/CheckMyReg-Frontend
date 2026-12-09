@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { API_BASE, resolveApiBase } from '../src/services/api';
 import { formatDocumentDate, toDateInputValue } from '../src/utils/formatters';
 import { validateRecordForm } from '../src/utils/validation';
 import {
@@ -58,5 +59,13 @@ describe('Record validation', () => {
       { isDraft: true }
     );
     expect(errors.registrationDeadline).toBeTruthy();
+  });
+
+  it('normalizes VITE_API_URL with or without trailing slashes and /api suffix', () => {
+    expect(API_BASE).toBeTruthy();
+    expect(resolveApiBase('')).toBe('/api');
+    expect(resolveApiBase('http://localhost:5000')).toBe('http://localhost:5000/api');
+    expect(resolveApiBase('https://my-api.onrender.com/')).toBe('https://my-api.onrender.com/api');
+    expect(resolveApiBase('https://my-api.onrender.com/api/')).toBe('https://my-api.onrender.com/api');
   });
 });

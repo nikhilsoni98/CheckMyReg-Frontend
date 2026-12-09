@@ -14,6 +14,7 @@ React + Vite + Tailwind CSS frontend for the Russian-Language QR Information Man
 ├── package.json
 ├── postcss.config.js
 ├── tailwind.config.js
+├── vercel.json                  # SPA fallback rewrites & X-Robots-Tag noindex headers
 ├── vite.config.js
 ├── public/
 │   └── robots.txt               # Disallows indexing of /ru/, /admin/, /api/
@@ -27,7 +28,7 @@ React + Vite + Tailwind CSS frontend for the Russian-Language QR Information Man
 │   ├── pages/
 │   │   ├── admin/               # Login, Dashboard, Records, New, Edit, Preview, QR, Settings
 │   │   └── public/              # PublicRecordPage (/ru/:uniqueId), PublicErrorPage, PublicLandingPage
-│   ├── services/                # Centralized API client, auth, records, settings
+│   ├── services/                # Centralized API client (VITE_API_URL), auth, records, settings
 │   ├── styles/                  # Tailwind base & document stylesheet
 │   └── utils/                   # ru-RU locale date formatters, validation, default portal branding
 └── tests/
@@ -65,8 +66,7 @@ npm install
 cp .env.example .env
 ```
 
-- In local development, `vite.config.js` proxies `/api` to `http://localhost:5000`, so `VITE_API_BASE_URL=/api` works directly alongside the `checkmyreg-backend` server.
-- If your backend runs on a separate domain in production, set `VITE_API_BASE_URL=https://api.yourdomain.com/api` before building.
+Set `VITE_API_URL=http://localhost:5000` in `.env` (or leave unset in local dev to use Vite's `/api` proxy in `vite.config.js`).
 
 ### 3. Run, Test, and Build
 
@@ -78,8 +78,6 @@ npm run build    # Build production static bundle into dist/
 
 ---
 
-## Production Deployment Notes
+## Deployment
 
-- Configure SPA fallback routing on your static host (Vercel / Netlify / Nginx) so `/ru/:uniqueId` and `/admin/*` serve `index.html`.
-- If hosting frontend and backend on different top-level domains (e.g., `vercel.app` + `onrender.com`), either proxy `/api/*` through the frontend domain or set `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true` on the backend.
-- After deployment, verify QR scanning on both **iOS Camera** and **Android Camera / Google Lens** against `/ru/:uniqueId`.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for complete step-by-step instructions covering Vercel frontend deployment, Render backend integration, MongoDB Atlas, CORS, and connecting a custom domain.
