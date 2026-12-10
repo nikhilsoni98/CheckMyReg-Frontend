@@ -8,9 +8,9 @@ import {
   LogOut,
   Menu,
   X,
-  QrCode,
   ShieldCheck,
 } from 'lucide-react';
+import BrandLogo from '../components/BrandLogo';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
@@ -28,7 +28,7 @@ export default function AdminLayout() {
 
   useDocumentMeta({
     lang: 'en',
-    title: 'Admin Dashboard — QR Information System',
+    title: 'Admin Dashboard — CheckMyReg',
     robots: 'noindex, nofollow',
   });
 
@@ -55,12 +55,12 @@ export default function AdminLayout() {
       >
         <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-maroon-700 text-white">
-              <QrCode className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded border border-stone-200 bg-white">
+              <BrandLogo size={24} />
             </div>
             <div>
               <div className="text-sm font-bold text-stone-900 leading-tight">
-                QR Info Portal
+                CheckMyReg
               </div>
               <div className="text-[11px] text-stone-500">Admin Console</div>
             </div>
@@ -133,7 +133,7 @@ export default function AdminLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-xs font-medium uppercase tracking-wider text-stone-500">
-              Private Information Management System
+              CheckMyReg — Information Management System
             </span>
           </div>
           <div className="text-xs text-stone-500 hidden sm:block">

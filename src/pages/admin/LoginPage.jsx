@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Lock, QrCode, AlertCircle } from 'lucide-react';
+import { Lock, AlertCircle } from 'lucide-react';
+import BrandLogo from '../../components/BrandLogo';
 import { useAuth } from '../../hooks/useAuth';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 
@@ -17,7 +18,7 @@ export default function LoginPage() {
 
   useDocumentMeta({
     lang: 'en',
-    title: 'Administrator Sign In — QR Information System',
+    title: 'Administrator Sign In — CheckMyReg',
     robots: 'noindex, nofollow',
   });
 
@@ -57,12 +58,12 @@ export default function LoginPage() {
       <div className="w-full max-w-md admin-card overflow-hidden">
         <div className="bg-maroon-700 px-6 py-5 text-white">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded bg-white/15">
-              <QrCode className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded bg-white shadow-sm">
+              <BrandLogo size={28} />
             </div>
             <div>
               <h1 className="text-base font-bold leading-tight">
-                QR Information Portal
+                CheckMyReg
               </h1>
               <p className="text-xs text-maroon-100">
                 Single Administrator Console
@@ -123,7 +124,7 @@ export default function LoginPage() {
           </button>
 
           <p className="pt-2 text-center text-[11px] text-stone-500">
-            Single-administrator portal. Public registration is disabled.
+            CheckMyReg single-administrator portal. Public registration is disabled.
           </p>
         </form>
       </div>

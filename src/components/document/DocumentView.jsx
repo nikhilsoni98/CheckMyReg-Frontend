@@ -1,4 +1,5 @@
 import React from 'react';
+import BrandLogo from '../BrandLogo';
 import { formatDocumentDate } from '../../utils/formatters';
 import {
   DEFAULT_DOCUMENT_BRANDING,
@@ -61,22 +62,7 @@ export default function DocumentView({
         <header className="doc-header">
           <div className="doc-brand">
             <div className="doc-brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28">
-                <defs>
-                  <linearGradient id="portalMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#d77838" />
-                    <stop offset="100%" stopColor="#762415" />
-                  </linearGradient>
-                </defs>
-                <rect x="2" y="2" width="18" height="18" rx="3" fill="url(#portalMarkGrad)" />
-                <path
-                  d="M12 14v12h14"
-                  fill="none"
-                  stroke="#c76931"
-                  strokeWidth="2.6"
-                  strokeLinecap="square"
-                />
-              </svg>
+              <BrandLogo size={28} />
             </div>
             <div>
               <div className="doc-brand-title">

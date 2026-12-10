@@ -1,4 +1,5 @@
 import React from 'react';
+import BrandLogo from '../../components/BrandLogo';
 import {
   DEFAULT_DOCUMENT_BRANDING,
   PUBLIC_STATIC_TEXT_RU,
@@ -16,16 +17,7 @@ export default function PublicErrorPage({ type = 'not_found' }) {
         <header className="doc-header border-b border-stone-200">
           <div className="doc-brand">
             <div className="doc-brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28">
-                <rect x="2" y="2" width="18" height="18" rx="3" fill="#762415" />
-                <path
-                  d="M12 14v12h14"
-                  fill="none"
-                  stroke="#c76931"
-                  strokeWidth="2.6"
-                  strokeLinecap="square"
-                />
-              </svg>
+              <BrandLogo size={28} />
             </div>
             <div>
               <div className="doc-brand-title">{brand.brandTitle}</div>

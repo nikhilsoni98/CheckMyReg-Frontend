@@ -105,7 +105,7 @@ describe('PublicRecordPage Russian-only experience', () => {
 
     expect(await screen.findByText('JAGDISH KUMAR')).toBeTruthy();
     expect(document.documentElement.lang).toBe('ru');
-    expect(document.title).toBe('Частная информационная запись');
+    expect(document.title).toBe('CheckMyReg — Частная информационная запись');
     expect(document.title).not.toContain('JAGDISH');
     const robots = document.querySelector('meta[name="robots"]');
     expect(robots?.getAttribute('content')).toContain('noindex');
